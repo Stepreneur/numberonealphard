@@ -1,5 +1,6 @@
 import { Kanit } from "next/font/google";
 import "./globals.css";
+import { LanguageProvider } from "@/lib/i18n";
 
 const kanit = Kanit({
   variable: "--font-kanit",
@@ -8,8 +9,40 @@ const kanit = Kanit({
 });
 
 export const metadata = {
-  title: "สลาลันสุข - ร้านนวดไทยแท้ เพื่อสุขภาพและความผ่อนคลาย",
-  description: "บริการนวดไทยแบบดั้งเดิม นวดเท้า และนวดสมุนไพร จากช่างนวดมืออาชีพ ราคาเป็นมิตร บรรยากาศผ่อนคลาย จองคิวได้เลย",
+  metadataBase: new URL("https://salaansuk.com"),
+  title: {
+    default: "สลาลันสุข - ร้านนวดไทยแท้ เพื่อสุขภาพและความผ่อนคลาย",
+    template: "%s | สลาลันสุข",
+  },
+  description:
+    "ร้านนวดไทยแท้ บริการนวดไทย นวดเท้า นวดสมุนไพร บรรยากาศผ่อนคลาย ดนตรีบำบัด ช่างนวดผู้เชี่ยวชาญ ราคาเริ่มต้น 250 บาท",
+  keywords: [
+    "นวดไทย",
+    "นวดเท้า",
+    "นวดสมุนไพร",
+    "บรรยากาศผ่อนคลาย",
+    "ดนตรีบำบัด",
+    "ช่างนวด",
+    "สุขภาพ",
+    "ผ่อนคลาย",
+    "กรุงเทพฯ",
+  ],
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    title: "สลาลันสุข - ร้านนวดไทยแท้",
+    description:
+      "บริการนวดไทยแท้ บรรยากาศผ่อนคลาย ดนตรีบำบัด ช่างนวดผู้เชี่ยวชาญ",
+    url: "/",
+  },
+  alternates: {
+    canonical: "/",
+  },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }) {
@@ -18,7 +51,9 @@ export default function RootLayout({ children }) {
       <body
         className={`${kanit.variable} font-kanit antialiased`}
       >
-        {children}
+        <LanguageProvider>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );
